@@ -51,7 +51,7 @@ jobs:
     timeout-minutes: 60
     steps:
       - name: Setup Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v6
         with:
           python-version: ${{ matrix.python-version }}
           allow-prereleases: true
@@ -60,7 +60,7 @@ jobs:
       - name: Checkout pydantic
         run: git clone --depth=1 https://github.com/pydantic/pydantic.git || git clone --depth=1 https://github.com/pydantic/pydantic.git
       - name: Checkout typing_extensions
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
         with:
           path: typing-extensions-latest
       - name: Add local version of typing_extensions as a dependency
@@ -83,7 +83,7 @@ jobs:
     timeout-minutes: 60
     steps:
       - name: Setup Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v6
         with:
           python-version: ${{ matrix.python-version }}
       - name: Install uv
@@ -91,7 +91,7 @@ jobs:
       - name: Checkout typing_inspect
         run: git clone --depth=1 https://github.com/ilevkivskyi/typing_inspect.git || git clone --depth=1 https://github.com/ilevkivskyi/typing_inspect.git
       - name: Checkout typing_extensions
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
         with:
           path: typing-extensions-latest
       - name: Install typing_inspect test dependencies
@@ -119,7 +119,7 @@ jobs:
     timeout-minutes: 60
     steps:
       - name: Setup Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v6
         with:
           python-version: ${{ matrix.python-version }}
           allow-prereleases: true
@@ -128,7 +128,7 @@ jobs:
       - name: Check out pycroscope
         run: git clone --depth=1 https://github.com/JelleZijlstra/pycroscope.git || git clone --depth=1 https://github.com/JelleZijlstra/pycroscope.git
       - name: Checkout typing_extensions
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
         with:
           path: typing-extensions-latest
       - name: Install pycroscope test requirements
@@ -156,7 +156,7 @@ jobs:
     timeout-minutes: 60
     steps:
       - name: Setup Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v6
         with:
           python-version: ${{ matrix.python-version }}
           allow-prereleases: true
@@ -165,7 +165,7 @@ jobs:
       - name: Check out typeguard
         run: git clone --depth=1 https://github.com/agronholm/typeguard.git || git clone --depth=1 https://github.com/agronholm/typeguard.git
       - name: Checkout typing_extensions
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
         with:
           path: typing-extensions-latest
       - name: Install typeguard test requirements
@@ -194,7 +194,7 @@ jobs:
     timeout-minutes: 60
     steps:
       - name: Setup Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v6
         with:
           python-version: ${{ matrix.python-version }}
       - name: Install uv
@@ -202,7 +202,7 @@ jobs:
       - name: Check out typed-argument-parser
         run: git clone --depth=1 https://github.com/swansonk14/typed-argument-parser.git || git clone --depth=1 https://github.com/swansonk14/typed-argument-parser.git
       - name: Checkout typing_extensions
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
         with:
           path: typing-extensions-latest
       - name: Configure git for typed-argument-parser tests
@@ -237,7 +237,7 @@ jobs:
     timeout-minutes: 60
     steps:
       - name: Setup Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v6
         with:
           python-version: ${{ matrix.python-version }}
           allow-prereleases: true
@@ -246,7 +246,7 @@ jobs:
       - name: Checkout mypy for stubtest and mypyc tests
         run: git clone --depth=1 https://github.com/python/mypy.git || git clone --depth=1 https://github.com/python/mypy.git
       - name: Checkout typing_extensions
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
         with:
           path: typing-extensions-latest
       - name: Install mypy test requirements
@@ -275,13 +275,13 @@ jobs:
     timeout-minutes: 60
     steps:
       - name: Setup Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v6
         with:
           python-version: ${{ matrix.python-version }}
       - name: Checkout cattrs
         run: git clone --depth=1 https://github.com/python-attrs/cattrs.git || git clone --depth=1 https://github.com/python-attrs/cattrs.git
       - name: Checkout typing_extensions
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
         with:
           path: typing-extensions-latest
       - name: Install pdm for cattrs
@@ -316,7 +316,7 @@ jobs:
     timeout-minutes: 60
     steps:
       - name: Setup Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v6
         with:
           python-version: ${{ matrix.python-version }}
           allow-prereleases: true
@@ -325,7 +325,7 @@ jobs:
       - name: Checkout sqlalchemy
         run: git clone -b ${{ matrix.checkout-ref }} --depth=1 https://github.com/sqlalchemy/sqlalchemy.git || git clone -b ${{ matrix.checkout-ref }} --depth=1 https://github.com/sqlalchemy/sqlalchemy.git
       - name: Checkout typing_extensions
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
         with:
           path: typing-extensions-latest
       - name: Install sqlalchemy test dependencies
@@ -355,13 +355,13 @@ jobs:
         python-version: [ "3.9", "3.10", "3.11", "3.12", "3.13" ]
     steps:
       - name: Setup Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v6
         with:
           python-version: ${{ matrix.python-version }}
       - name: Checkout litestar
         run: git clone --depth=1 https://github.com/litestar-org/litestar.git || git clone --depth=1 https://github.com/litestar-org/litestar.git
       - name: Checkout typing_extensions
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
         with:
           path: typing-extensions-latest
       - name: Install uv
@@ -405,7 +405,7 @@ jobs:
       issues: write
 
     steps:
-      - uses: actions/github-script@v7
+      - uses: actions/github-script@v8
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
           script: |
